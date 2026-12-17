@@ -1,0 +1,32 @@
+# 원본 데이터: 드라이브에 두고 링크만 기록
+*.xls
+*.xlsx
+*.xlsm
+*.csv
+*.tsv
+*.ppt
+*.pptx
+*.twb
+*.twbx
+*.db
+*.sqlite*
+data/
+
+# 키
+.env
+.env.*
+*.pem
+*.key
+*credential*.json
+*service*account*.json
+*token*.json
+
+# 도구·임시 파일
+.omc/
+.claude/settings.local.json
+CLAUDE.local.md
+node_modules/
+__pycache__/
+~$*
+Thumbs.db
+.DS_Store

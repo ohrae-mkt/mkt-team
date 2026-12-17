@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# 남의 작업을 덮어쓰는 강제 푸시 차단
+zero=0000000000000000000000000000000000000000
+while read -r _ local _ remote; do
+  [ "$remote" = "$zero" ] && continue
+  if [ "$local" = "$zero" ] || ! git merge-base --is-ancestor "$remote" "$local" 2>/dev/null; then
+    echo "[차단] 팀 저장소의 기존 내용을 지우는 업로드"; exit 1
+  fi
+done
+exit 0
