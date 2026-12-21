@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마케팅팀 작업 싱크·클로드 사용 가이드</title>
+<style>
+  :root {
+    --ink: #191f28; --sub: #4e5968; --mute: #8b95a1; --line: #e5e8eb;
+    --bg: #f9fafb; --card: #fff; --blue: #3182f6; --blue-bg: #e8f3ff;
+    --green: #03a66d; --green-bg: #e5f8f0; --red: #e42939; --red-bg: #ffeeee;
+    --amber: #b86e00; --amber-bg: #fff4e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    line-height: 1.6; font-size: 15px; word-break: keep-all;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
+  header h1 { font-size: 28px; margin: 0 0 8px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--sub); }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 8px; }
+  nav a {
+    font-size: 13px; color: var(--sub); text-decoration: none; background: var(--card);
+    border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px;
+  }
+  nav a:hover { color: var(--blue); border-color: var(--blue); }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 28px; margin-top: 20px; }
+  h2 { font-size: 19px; margin: 0 0 16px; letter-spacing: -0.01em; }
+  h2 .num { color: var(--blue); margin-right: 8px; }
+  h3 { font-size: 15px; margin: 20px 0 8px; }
+  ul { margin: 0; padding-left: 20px; }
+  li { margin: 4px 0; }
+  code { font-family: Consolas, "D2Coding", monospace; font-size: 13px; background: #f2f4f6; padding: 1px 6px; border-radius: 4px; }
+  .muted { color: var(--mute); font-size: 13px; }
+
+  /* 전후 비교 */
+  .flow { display: grid; gap: 12px; }
+  .flow-row { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 12px; }
+  .flow-label { font-size: 13px; font-weight: 700; text-align: center; border-radius: 8px; padding: 6px 0; }
+  .before .flow-label { background: #f2f4f6; color: var(--sub); }
+  .after .flow-label { background: var(--blue-bg); color: var(--blue); }
+  .steps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .step { border: 1px solid var(--line); border-radius: 8px; padding: 7px 11px; font-size: 14px; background: #fff; }
+  .before .step.gone { color: var(--mute); text-decoration: line-through; }
+  .after .step { border-color: #c4dcff; }
+  .arrow { color: var(--mute); font-size: 13px; }
+
+  /* 용어 */
+  .terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .term { border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .term b { display: block; font-size: 16px; margin-bottom: 4px; }
+  .term .en { color: var(--mute); font-size: 13px; font-weight: 400; margin-left: 4px; }
+  .term p { margin: 0; color: var(--sub); font-size: 14px; }
+
+  /* 폴더 트리 */
+  .tree { background: #f9fafb; border-radius: 12px; padding: 14px 20px; font-size: 14px; }
+  .tr { display: grid; grid-template-columns: 220px 1fr; gap: 12px; padding: 4px 0; }
+  .tp { font-family: Consolas, "D2Coding", "Malgun Gothic", monospace; font-weight: 600; }
+  .tr:first-child .tp { color: var(--blue); }
+  .tree .c { color: var(--mute); }
+  @media (max-width: 640px) { .tr { grid-template-columns: 1fr; gap: 0; } }
+
+  /* 하루 흐름 */
+  .day { list-style: none; padding: 0; margin: 0; counter-reset: d; }
+  .day li { position: relative; padding: 0 0 18px 44px; margin: 0; }
+  .day li::before {
+    counter-increment: d; content: counter(d); position: absolute; left: 0; top: 0;
+    width: 28px; height: 28px; border-radius: 50%; background: var(--blue); color: #fff;
+    font-size: 13px; font-weight: 700; display: grid; place-items: center;
+  }
+  .day li::after { content: ""; position: absolute; left: 13.5px; top: 30px; bottom: 2px; width: 1px; background: var(--line); }
+  .day li:last-child { padding-bottom: 0; }
+  .day li:last-child::after { display: none; }
+  .day b { display: block; }
+  .day span { color: var(--sub); font-size: 14px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--sub); font-weight: 600; background: #f9fafb; }
+  td:first-child { white-space: nowrap; font-weight: 600; }
+  .say { display: inline-block; background: var(--blue-bg); color: var(--blue); border-radius: 6px; padding: 1px 8px; font-weight: 600; }
+
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 6px; padding: 2px 8px; }
+  .ok { background: var(--green-bg); color: var(--green); }
+  .stop { background: var(--red-bg); color: var(--red); }
+  .wait { background: var(--amber-bg); color: var(--amber); }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .box { border-radius: 12px; padding: 16px 18px; }
+  .box h3 { margin: 0 0 8px; }
+  .box.no { background: var(--red-bg); }
+  .box.no h3 { color: var(--red); }
+  .box.drive { background: #f2f4f6; }
+  .note { margin-top: 14px; border-left: 3px solid var(--amber); background: var(--amber-bg); padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 14px; }
+
+  .rule { margin-top: 22px; border: 2px solid var(--blue); border-radius: 14px; padding: 18px 20px; background: var(--blue-bg); }
+  .rule h3 { margin: 0 0 12px; color: var(--blue); font-size: 16px; }
+  .order { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 14px; }
+  .order .o { background: #fff; border-radius: 8px; padding: 7px 12px; font-weight: 700; font-size: 14px; }
+  .order .o small { display: block; font-weight: 400; color: var(--sub); font-size: 12px; }
+  .rule table { background: #fff; border-radius: 8px; overflow: hidden; }
+  .rule td:first-child { white-space: normal; }
+  details { border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; margin-top: 8px; }
+  summary { cursor: pointer; font-weight: 600; padding: 14px 0; }
+  details p { margin: 0 0 14px; color: var(--sub); }
+
+  @media (max-width: 640px) {
+    .cols { grid-template-columns: 1fr; }
+    .flow-row { grid-template-columns: 1fr; }
+    section { padding: 20px; }
+  }
+  @media print {
+    body { background: #fff; } nav { display: none; }
+    section { break-inside: avoid; border-color: #ccc; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>마케팅팀 작업 싱크·클로드 사용 가이드</h1>
+  <p>각자 PC의 클로드로 한 작업을 팀 GitHub로 받고 올려 맞추는 방식</p>
+  <nav>
+    <a href="#change">바뀌는 점</a>
+    <a href="#terms">받기와 올리기</a>
+    <a href="#folder">폴더 구조</a>
+    <a href="#day">하루 흐름·순서 규칙</a>
+    <a href="#say">클로드에게 말하기</a>
+    <a href="#result">올릴 때 생기는 일</a>
+    <a href="#rules">지킬 것</a>
+    <a href="#never">올리지 않는 것</a>
+    <a href="#claude">클로드 사용법</a>
+    <a href="#faq">자주 묻는 것</a>
+  </nav>
+</header>
+
+<section id="change">
+  <h2><span class="num">01</span>바뀌는 점</h2>
+  <div class="flow">
+    <div class="flow-row before">
+      <div class="flow-label">지금</div>
+      <div class="steps">
+        <span class="step">md로 저장</span><span class="arrow">→</span>
+        <span class="step gone">드라이브 업로드</span><span class="arrow">→</span>
+        <span class="step gone">상대가 찾아서 다운로드</span><span class="arrow">→</span>
+        <span class="step gone">클로드에 넣기</span>
+      </div>
+    </div>
+    <div class="flow-row after">
+      <div class="flow-label">변경</div>
+      <div class="steps">
+        <span class="step">"올려줘"</span><span class="arrow">→</span>
+        <span class="step">상대가 클로드를 켜면 자동으로 받음</span>
+      </div>
+    </div>
+  </div>
+  <ul style="margin-top:18px">
+    <li>누가, 언제, 무엇을 바꿨는지 기록이 남음</li>
+    <li>모두 같은 폴더 구조로 작업해서 파일을 찾는 시간이 줄어듦</li>
+    <li>실시간 동기화는 아님. 올린 내용만 공유됨</li>
+  </ul>
+</section>
+
+<section id="terms">
+  <h2><span class="num">02</span>받기와 올리기</h2>
+  <div class="terms">
+    <div class="term">
+      <b>받기<span class="en">pull</span></b>
+      <p>팀원이 올린 최신 내용을 내 PC로 가져오기. 클로드를 켜면 자동으로 실행</p>
+    </div>
+    <div class="term">
+      <b>올리기<span class="en">push</span></b>
+      <p>내 PC에서 한 작업을 팀 저장소에 보내기. 클로드가 확인을 받은 뒤 실행</p>
+    </div>
+    <div class="term">
+      <b>팀 저장소</b>
+      <p>GitHub에 있는 팀 공용 보관함. 각자 PC의 <code>mkt-team</code> 폴더와 연결됨</p>
+    </div>
+  </div>
+</section>
+
+<section id="folder">
+  <h2><span class="num">03</span>폴더 구조</h2>
+<div class="tree"><div class="tr"><span class="tp" style="padding-left:0px">mkt-team/</span><span class="c"></span></div><div class="tr"><span class="tp" style="padding-left:22px">CLAUDE.md</span><span class="c">팀 공통 규칙. 클로드가 자동으로 읽음</span></div><div class="tr"><span class="tp" style="padding-left:22px">현황/</span><span class="c"></span></div><div class="tr"><span class="tp" style="padding-left:44px">이름.md</span><span class="c">사람별 진행 중·다음 할 일</span></div><div class="tr"><span class="tp" style="padding-left:22px">업무/</span><span class="c"></span></div><div class="tr"><span class="tp" style="padding-left:44px">네이버SA/</span><span class="c"></span></div><div class="tr"><span class="tp" style="padding-left:66px">README.md</span><span class="c">현재 상태·담당·링크</span></div><div class="tr"><span class="tp" style="padding-left:66px">기록/</span><span class="c">YYMMDD_이름_제목.md</span></div><div class="tr"><span class="tp" style="padding-left:44px">구글애즈/</span><span class="c">네이버SA와 같은 구성</span></div><div class="tr"><span class="tp" style="padding-left:44px">월간리포트/</span><span class="c">네이버SA와 같은 구성</span></div><div class="tr"><span class="tp" style="padding-left:22px">인수인계/</span><span class="c">처음 합류하면 먼저 읽을 문서</span></div><div class="tr"><span class="tp" style="padding-left:22px">.claude/</span><span class="c">팀 공용 스킬과 자동 받기 설정</span></div></div>
+  <h3>파일별 쓰는 법</h3>
+  <table>
+    <tr><th>파일</th><th>누가</th><th>어떻게</th></tr>
+    <tr><td>현황/이름.md</td><td>본인만</td><td>퇴근 전 진행 중·다음 할 일 업데이트</td></tr>
+    <tr><td>업무/…/README.md</td><td>담당자</td><td>덮어써서 항상 최신 상태로 유지</td></tr>
+    <tr><td>업무/…/기록/</td><td>작성자</td><td>작업마다 새 파일. 남이 쓴 기록은 고치지 않음</td></tr>
+  </table>
+</section>
+
+<section id="day">
+  <h2><span class="num">04</span>하루 흐름과 순서 규칙</h2>
+  <ol class="day">
+    <li><b>mkt-team 폴더에서 클로드 켜기</b><span>최신 내용을 자동으로 받고, 새로 받은 변경을 알려줌</span></li>
+    <li><b>작업하기</b><span>같이 보거나 같이 고칠 업무는 이 폴더 안에서 진행</span></li>
+    <li><b>"올려줘"</b><span>클로드가 올릴 파일과 요약을 보여주고, 확인하면 팀 저장소에 올림</span></li>
+    <li><b>퇴근 전 현황 업데이트</b><span><code>현황/내이름.md</code> 수정 후 "올려줘"</span></li>
+  </ol>
+  <div class="rule">
+    <h3>순서 규칙: 받고 시작하고, 올리기 전에 다시 받기</h3>
+    <div class="order">
+      <span class="o">① 받기<small>클로드를 켤 때 자동</small></span><span class="arrow">→</span>
+      <span class="o">② 작업</span><span class="arrow">→</span>
+      <span class="o">③ 다시 받기<small>"올려줘"에 포함, 자동</small></span><span class="arrow">→</span>
+      <span class="o">④ 올리기</span>
+    </div>
+    <table>
+      <tr><th>상황</th><th>이유와 할 일</th></tr>
+      <tr><td>받지 않고 작업 시작</td><td>오래된 내용을 고치게 되어 충돌이 잦아짐. 클로드를 켤 때 자동으로 받으니 그 안내를 확인하고 시작</td></tr>
+      <tr><td>클로드를 오래 켜 두고 작업</td><td>자동 받기는 켤 때만 동작. 공유 문서를 고치기 전에 <span class="say">최신으로 받아줘</span></td></tr>
+      <tr><td>받기를 잊고 "올려줘"</td><td>올리기 직전에 자동으로 받아서 합친 뒤 올림. 남의 작업을 덮어쓰지 않음</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="say">
+  <h2><span class="num">05</span>클로드에게 이렇게 말하기</h2>
+  <table>
+    <tr><th>하고 싶은 것</th><th>말하기</th></tr>
+    <tr><td>지금 최신 내용 받기</td><td><span class="say">최신으로 받아줘</span></td></tr>
+    <tr><td>작업 올리기</td><td><span class="say">올려줘</span></td></tr>
+    <tr><td>팀원이 뭘 했는지 보기</td><td><span class="say">어제부터 팀이 올린 거 정리해줘</span></td></tr>
+    <tr><td>업무 현황 파악</td><td><span class="say">네이버SA 지금 상태 알려줘</span></td></tr>
+    <tr><td>내 현황 정리</td><td><span class="say">오늘 한 일로 내 현황 업데이트해줘</span></td></tr>
+  </table>
+</section>
+
+<section id="result">
+  <h2><span class="num">06</span>올릴 때 생기는 일</h2>
+  <table>
+    <tr><th>결과</th><th>상황</th><th>할 일</th></tr>
+    <tr><td><span class="badge ok">완료</span></td><td>정상 업로드. 팀원이 먼저 올린 내용이 있으면 자동으로 합침</td><td>없음</td></tr>
+    <tr><td><span class="badge stop">차단</span></td><td>휴대폰 번호, API 키, 엑셀·CSV 파일이 섞임</td><td>해당 내용을 빼고 다시 "올려줘"</td></tr>
+    <tr><td><span class="badge wait">충돌</span></td><td>다른 사람이 같은 문서의 같은 부분을 먼저 수정함</td><td>클로드가 보여주는 두 내용 중 선택. 작성자끼리 확인</td></tr>
+    <tr><td><span class="badge wait">연결 실패</span></td><td>인터넷이나 로그인 문제</td><td>작업은 PC에 저장되어 있음. 연결 후 다시 "올려줘"</td></tr>
+  </table>
+  <p class="muted" style="margin:12px 0 0">충돌이나 연결 실패가 나도 내 작업은 지워지지 않음</p>
+</section>
+
+<section id="rules">
+  <h2><span class="num">07</span>지킬 것</h2>
+  <ul>
+    <li>현황 파일은 본인 것만 수정</li>
+    <li>기록 파일명은 <code>YYMMDD_이름_제목.md</code></li>
+    <li>같은 문서를 오래 붙잡지 않기. 작업 단위가 끝나면 바로 올리기</li>
+    <li>충돌이 나면 클로드가 임의로 고르지 않음. 사람이 선택</li>
+    <li>강제 업로드, 검사 건너뛰기 금지</li>
+  </ul>
+</section>
+
+<section id="never">
+  <h2><span class="num">08</span>올리지 않는 것</h2>
+  <div class="cols">
+    <div class="box no">
+      <h3>팀 저장소에 올리지 않음</h3>
+      <ul>
+        <li>고객 이름·연락처, 상담 원장</li>
+        <li>문자 발송 DB</li>
+        <li>비밀번호, API 키</li>
+      </ul>
+    </div>
+    <div class="box drive">
+      <h3>드라이브에 두고 링크만 기록</h3>
+      <ul>
+        <li>원본 엑셀, CSV</li>
+        <li>PPT, 태블로 파일</li>
+        <li>대행사 등 외부에 공유하는 파일</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">자동 검사는 휴대폰 번호와 키 형식만 잡음. 고객 이름은 못 잡으니 올리기 전에 직접 확인. 한 번 올라간 내용은 지워도 기록에 남음</div>
+</section>
+
+<section id="claude">
+  <h2><span class="num">09</span>클로드 사용법</h2>
+  <h3>시작하기</h3>
+  <ol class="day">
+    <li><b>Claude 앱 Code 탭에서 mkt-team 폴더 열기</b><span>업무는 항상 이 폴더에서 시작</span></li>
+    <li><b>처음 한 번: "내 PC 세팅해줘"</b><span>이름·GitHub 이메일 입력. 올리기 전 검사가 켜짐</span></li>
+    <li><b>"인수인계 시작해줘"</b><span>클로드가 업무 문서를 모두 읽고 맡은 업무, 이번 주 할 일, 확인할 질문을 정리해 줌</span></li>
+  </ol>
+  <h3>클로드가 아는 것과 모르는 것</h3>
+  <table>
+    <tr><th>구분</th><th>내용</th></tr>
+    <tr><td>자동으로 앎</td><td><code>CLAUDE.md</code>의 팀 규칙, 이 폴더의 파일 구조</td></tr>
+    <tr><td>요청하면 읽음</td><td>업무 문서, 기록, 현황. "네이버 README 먼저 읽고" 식으로 시작하면 정확해짐</td></tr>
+    <tr><td>모름</td><td>다른 팀원 PC에서 나눈 대화. 클로드의 기억은 PC마다 따로라, 남길 내용은 문서에 적고 올려야 공유됨</td></tr>
+  </table>
+  <h3>팀 공용 스킬</h3>
+  <table>
+    <tr><th>스킬</th><th>말하기</th><th>하는 일</th></tr>
+    <tr><td>onboarding</td><td><span class="say">인수인계 시작해줘</span></td><td>문서 전체를 읽고 업무 요약, 주기표, 확인 질문 정리</td></tr>
+    <tr><td>team-upload</td><td><span class="say">올려줘</span></td><td>검사 → 팀 최신 내용과 합치기 → 업로드</td></tr>
+  </table>
+  <h3>잘 쓰는 법</h3>
+  <ul>
+    <li>업무 하나에 대화 하나. 길어지면 새 대화로 시작</li>
+    <li>요청은 "업무 + 원하는 결과" 형태: <span class="say">구글애즈 이번 주 CPA를 지난주와 비교해줘</span></li>
+    <li>숫자는 출처를 같이 요청: <span class="say">어느 시트 몇 주차 기준인지도 알려줘</span></li>
+    <li>새로 알게 된 함정·결정은 문서에 반영: <span class="say">이거 네이버 README 함정에 추가해줘</span></li>
+    <li>노션·드라이브·슬랙은 앱 설정의 커넥터에서 연결하면 클로드가 직접 읽음</li>
+  </ul>
+  <h3>직접 해야 하는 것</h3>
+  <ul>
+    <li>허용 요청 창: 클로드가 실행하려는 내용을 읽고 승인</li>
+    <li>MMS 발송, 광고 예산·입찰 변경, 결제는 사람이 최종 실행</li>
+    <li>보고에 쓰는 숫자는 원본과 한 번 대조</li>
+  </ul>
+  <div class="note">비밀번호·API 키는 대화창에 입력하지 않음. 고객 연락처 파일은 클로드에게 붙여넣지 말고 드라이브 위치만 알려주기</div>
+</section>
+
+<section id="faq">
+  <h2><span class="num">10</span>자주 묻는 것</h2>
+  <details>
+    <summary>드라이브는 이제 안 쓰나요?</summary>
+    <p>계속 씀. 원본 엑셀·PPT와 외부 공유용으로 유지. 클로드 작업 내용을 옮기려고 md를 올리고 받던 용도만 없어짐</p>
+  </details>
+  <details>
+    <summary>꼭 받고 나서 올려야 하나요?</summary>
+    <p>네. 다만 "올려줘"가 올리기 직전에 자동으로 받으니 따로 챙길 필요는 없음. 직접 챙길 것은 작업 시작 전 받기 하나</p>
+  </details>
+  <details>
+    <summary>두 사람이 같은 파일을 동시에 고치면요?</summary>
+    <p>다른 부분을 고쳤으면 자동으로 합쳐짐. 같은 부분이면 나중에 올리는 사람에게 충돌 안내가 뜨고, 두 내용 중 고르면 됨</p>
+  </details>
+  <details>
+    <summary>올리기 전에 실수로 지운 내용은 되살릴 수 있나요?</summary>
+    <p>한 번이라도 올린 적 있는 내용은 기록이 남아 되살릴 수 있음. 클로드에게 "지난주 버전으로 되돌려줘"처럼 요청</p>
+  </details>
+  <details>
+    <summary>엑셀 파일은 어떻게 공유하나요?</summary>
+    <p>드라이브에 올리고, 관련 업무의 README나 기록에 드라이브 링크를 적음. 엑셀은 자동으로 올라가지 않게 막혀 있음</p>
+  </details>
+  <details>
+    <summary>클로드를 안 켜고 최신 내용을 보고 싶으면요?</summary>
+    <p>GitHub 웹사이트의 팀 저장소에서 바로 볼 수 있음. md 파일은 웹에서도 읽기 좋게 보임</p>
+  </details>
+</section>
+
+</div>
+</body>
+</html>
