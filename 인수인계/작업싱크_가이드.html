@@ -95,8 +95,15 @@
   .box.drive { background: #f2f4f6; }
   .note { margin-top: 14px; border-left: 3px solid var(--amber); background: var(--amber-bg); padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 14px; }
 
-  .rule { margin-top: 22px; border: 2px solid var(--blue); border-radius: 14px; padding: 18px 20px; background: var(--blue-bg); }
-  .rule h3 { margin: 0 0 12px; color: var(--blue); font-size: 16px; }
+  .rule { margin-top: 22px; border: 3px solid var(--red); border-radius: 14px; padding: 18px 20px; background: var(--red-bg); }
+  .rule h3 { margin: 0 0 12px; color: var(--red); font-size: 18px; }
+  .must { display: inline-block; background: var(--red); color: #fff; border-radius: 6px; padding: 2px 9px; font-size: 13px; font-weight: 700; margin-right: 8px; vertical-align: 2px; }
+  .order .o.key { border: 2px solid var(--red); color: var(--red); }
+  .alert { margin-top: 20px; border: 3px solid var(--red); background: var(--red-bg); border-radius: 16px; padding: 18px 22px; }
+  .alert h2 { color: var(--red); font-size: 19px; margin: 0 0 10px; }
+  .alert .order { margin-bottom: 10px; }
+  .alert p { margin: 0; color: var(--ink); font-size: 14px; }
+  .alert a { color: var(--red); font-weight: 700; }
   .order { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 14px; }
   .order .o { background: #fff; border-radius: 8px; padding: 7px 12px; font-weight: 700; font-size: 14px; }
   .order .o small { display: block; font-weight: 400; color: var(--sub); font-size: 12px; }
@@ -136,6 +143,17 @@
     <a href="#faq">자주 묻는 것</a>
   </nav>
 </header>
+
+<div class="alert">
+  <h2><span class="must">반드시</span>받고(pull) 시작하고, 올리기(push) 전에 다시 받기</h2>
+  <div class="order">
+    <span class="o key">① 받기 pull<small>클로드를 켤 때 자동</small></span><span class="arrow">→</span>
+    <span class="o">② 작업</span><span class="arrow">→</span>
+    <span class="o key">③ 다시 받기 pull<small>"올려줘"에 포함, 자동</small></span><span class="arrow">→</span>
+    <span class="o">④ 올리기 push</span>
+  </div>
+  <p>받지 않고 고치면 남의 최신 작업과 충돌하거나 오래된 내용 위에 작업하게 됨. 클로드를 오래 켜 두었다면 공유 문서를 고치기 전에 <b>"최신으로 받아줘"</b> 먼저. <a href="#day">자세히 보기</a></p>
+</div>
 
 <section id="change">
   <h2><span class="num">01</span>바뀌는 점</h2>
@@ -203,12 +221,12 @@
     <li><b>퇴근 전 현황 업데이트</b><span><code>현황/내이름.md</code> 수정 후 "올려줘"</span></li>
   </ol>
   <div class="rule">
-    <h3>순서 규칙: 받고 시작하고, 올리기 전에 다시 받기</h3>
+    <h3><span class="must">반드시</span>순서 규칙: 받고(pull) 시작하고, 올리기(push) 전에 다시 받기</h3>
     <div class="order">
-      <span class="o">① 받기<small>클로드를 켤 때 자동</small></span><span class="arrow">→</span>
+      <span class="o key">① 받기 pull<small>클로드를 켤 때 자동</small></span><span class="arrow">→</span>
       <span class="o">② 작업</span><span class="arrow">→</span>
-      <span class="o">③ 다시 받기<small>"올려줘"에 포함, 자동</small></span><span class="arrow">→</span>
-      <span class="o">④ 올리기</span>
+      <span class="o key">③ 다시 받기 pull<small>"올려줘"에 포함, 자동</small></span><span class="arrow">→</span>
+      <span class="o">④ 올리기 push</span>
     </div>
     <table>
       <tr><th>상황</th><th>이유와 할 일</th></tr>
