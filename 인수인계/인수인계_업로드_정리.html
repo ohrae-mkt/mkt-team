@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>퍼포먼스 인수인계 업로드 정리</title>
+<style>
+  :root {
+    --ink: #191f28; --sub: #4e5968; --mute: #8b95a1; --line: #e5e8eb;
+    --bg: #f9fafb; --card: #fff; --blue: #3182f6; --blue-bg: #e8f3ff;
+    --green: #03a66d; --green-bg: #e5f8f0; --red: #e42939; --red-bg: #ffeeee;
+    --amber: #b86e00; --amber-bg: #fff4e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    line-height: 1.6; font-size: 15px; word-break: keep-all;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
+  header h1 { font-size: 28px; margin: 0 0 8px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--sub); }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 8px; }
+  nav a {
+    font-size: 13px; color: var(--sub); text-decoration: none; background: var(--card);
+    border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px;
+  }
+  nav a:hover { color: var(--blue); border-color: var(--blue); }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 28px; margin-top: 20px; }
+  h2 { font-size: 19px; margin: 0 0 16px; letter-spacing: -0.01em; }
+  h2 .num { color: var(--blue); margin-right: 8px; }
+  h3 { font-size: 15px; margin: 20px 0 8px; }
+  ul { margin: 0; padding-left: 20px; }
+  li { margin: 4px 0; }
+  code { font-family: Consolas, "D2Coding", monospace; font-size: 13px; background: #f2f4f6; padding: 1px 6px; border-radius: 4px; }
+  .muted { color: var(--mute); font-size: 13px; }
+
+  /* 전후 비교 */
+  .flow { display: grid; gap: 12px; }
+  .flow-row { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 12px; }
+  .flow-label { font-size: 13px; font-weight: 700; text-align: center; border-radius: 8px; padding: 6px 0; }
+  .before .flow-label { background: #f2f4f6; color: var(--sub); }
+  .after .flow-label { background: var(--blue-bg); color: var(--blue); }
+  .steps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .step { border: 1px solid var(--line); border-radius: 8px; padding: 7px 11px; font-size: 14px; background: #fff; }
+  .before .step.gone { color: var(--mute); text-decoration: line-through; }
+  .after .step { border-color: #c4dcff; }
+  .arrow { color: var(--mute); font-size: 13px; }
+
+  /* 용어 */
+  .terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .term { border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .term b { display: block; font-size: 16px; margin-bottom: 4px; }
+  .term .en { color: var(--mute); font-size: 13px; font-weight: 400; margin-left: 4px; }
+  .term p { margin: 0; color: var(--sub); font-size: 14px; }
+
+  /* 폴더 트리 */
+  .tree { background: #f9fafb; border-radius: 12px; padding: 14px 20px; font-size: 14px; }
+  .tr { display: grid; grid-template-columns: 220px 1fr; gap: 12px; padding: 4px 0; }
+  .tp { font-family: Consolas, "D2Coding", "Malgun Gothic", monospace; font-weight: 600; }
+  .tr:first-child .tp { color: var(--blue); }
+  .tree .c { color: var(--mute); }
+  @media (max-width: 640px) { .tr { grid-template-columns: 1fr; gap: 0; } }
+
+  /* 하루 흐름 */
+  .day { list-style: none; padding: 0; margin: 0; counter-reset: d; }
+  .day li { position: relative; padding: 0 0 18px 44px; margin: 0; }
+  .day li::before {
+    counter-increment: d; content: counter(d); position: absolute; left: 0; top: 0;
+    width: 28px; height: 28px; border-radius: 50%; background: var(--blue); color: #fff;
+    font-size: 13px; font-weight: 700; display: grid; place-items: center;
+  }
+  .day li::after { content: ""; position: absolute; left: 13.5px; top: 30px; bottom: 2px; width: 1px; background: var(--line); }
+  .day li:last-child { padding-bottom: 0; }
+  .day li:last-child::after { display: none; }
+  .day b { display: block; }
+  .day span { color: var(--sub); font-size: 14px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--sub); font-weight: 600; background: #f9fafb; }
+  td:first-child { white-space: nowrap; font-weight: 600; }
+  .say { display: inline-block; background: var(--blue-bg); color: var(--blue); border-radius: 6px; padding: 1px 8px; font-weight: 600; }
+
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 6px; padding: 2px 8px; }
+  .ok { background: var(--green-bg); color: var(--green); }
+  .stop { background: var(--red-bg); color: var(--red); }
+  .wait { background: var(--amber-bg); color: var(--amber); }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .box { border-radius: 12px; padding: 16px 18px; }
+  .box h3 { margin: 0 0 8px; }
+  .box.no { background: var(--red-bg); }
+  .box.no h3 { color: var(--red); }
+  .box.drive { background: #f2f4f6; }
+  .note { margin-top: 14px; border-left: 3px solid var(--amber); background: var(--amber-bg); padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 14px; }
+
+  .rule { margin-top: 22px; border: 3px solid var(--red); border-radius: 14px; padding: 18px 20px; background: var(--red-bg); }
+  .rule h3 { margin: 0 0 12px; color: var(--red); font-size: 18px; }
+  .must { display: inline-block; background: var(--red); color: #fff; border-radius: 6px; padding: 2px 9px; font-size: 13px; font-weight: 700; margin-right: 8px; vertical-align: 2px; }
+  .order .o.key { border: 2px solid var(--red); color: var(--red); }
+  .alert { margin-top: 20px; border: 3px solid var(--red); background: var(--red-bg); border-radius: 16px; padding: 18px 22px; }
+  .alert h2 { color: var(--red); font-size: 19px; margin: 0 0 10px; }
+  .alert .order { margin-bottom: 10px; }
+  .alert p { margin: 0; color: var(--ink); font-size: 14px; }
+  .alert a { color: var(--red); font-weight: 700; }
+  .order { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 14px; }
+  .order .o { background: #fff; border-radius: 8px; padding: 7px 12px; font-weight: 700; font-size: 14px; }
+  .order .o small { display: block; font-weight: 400; color: var(--sub); font-size: 12px; }
+  .rule table { background: #fff; border-radius: 8px; overflow: hidden; }
+  .rule td:first-child { white-space: normal; }
+  details { border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; margin-top: 8px; }
+  summary { cursor: pointer; font-weight: 600; padding: 14px 0; }
+  details p { margin: 0 0 14px; color: var(--sub); }
+
+  @media (max-width: 640px) {
+    .cols { grid-template-columns: 1fr; }
+    .flow-row { grid-template-columns: 1fr; }
+    section { padding: 20px; }
+  }
+  @media print {
+    body { background: #fff; } nav { display: none; }
+    section { break-inside: avoid; border-color: #ccc; }
+  }
+
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  .kpi { border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .kpi b { display:block; font-size:22px; letter-spacing:-0.02em; }
+  .kpi span { color:var(--sub); font-size:13px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; }
+  .card { border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .card h3 { margin:0 0 4px; font-size:16px; }
+  .card .path { font-family:Consolas,"Malgun Gothic",monospace; font-size:12px; color:var(--mute); }
+  .card p { margin:8px 0 10px; color:var(--sub); font-size:14px; }
+  .card .first { font-size:13px; border-top:1px dashed var(--line); padding-top:8px; }
+  .tags { display:flex; gap:6px; flex-wrap:wrap; }
+  @media (max-width:640px){ .kpis{ grid-template-columns:1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>퍼포먼스 인수인계 업로드 정리</h1>
+  <p>2026-12-21 기준. 팀 저장소에 올라간 인수인계 문서와 시작 순서</p>
+  <nav>
+    <a href="#now">현재 상태</a>
+    <a href="#folder">폴더 구성</a>
+    <a href="#work">업무 7개</a>
+    <a href="#start">일인님 시작 순서</a>
+  </nav>
+</header>
+
+<section id="now">
+  <h2><span class="num">01</span>현재 상태</h2>
+  <div class="kpi" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+    <div><b style="font-size:18px">ohrae-mkt/mkt-team</b><span>팀 저장소 (비공개)</span></div>
+    <a href="https://github.com/ohrae-mkt/mkt-team" target="_blank" style="color:var(--blue);font-weight:700;text-decoration:none">https://github.com/ohrae-mkt/mkt-team →</a>
+  </div>
+</section>
+
+<section id="folder">
+  <h2><span class="num">02</span>폴더 구성</h2>
+  <div class="tree"><div class="tr"><span class="tp" style="padding-left:0px">mkt-team/</span><span class="c"></span></div><div class="tr"><span class="tp" style="padding-left:22px">CLAUDE.md</span><span class="c">팀 공통 규칙. 클로드가 자동으로 읽음</span></div><div class="tr"><span class="tp" style="padding-left:22px">README.md</span><span class="c">저장소 안내</span></div><div class="tr"><span class="tp" style="padding-left:22px">인수인계/</span><span class="c">처음 합류하면 먼저 읽을 문서</span></div><div class="tr"><span class="tp" style="padding-left:44px">README.md</span><span class="c">읽는 순서</span></div><div class="tr"><span class="tp" style="padding-left:44px">업무분장.md</span><span class="c">누가 무엇을 맡는지</span></div><div class="tr"><span class="tp" style="padding-left:44px">계정권한_체크리스트.md</span><span class="c">받을 계정·권한 체크</span></div><div class="tr"><span class="tp" style="padding-left:44px">작업싱크_가이드.html</span><span class="c">받기·올리기, 클로드 사용법</span></div><div class="tr"><span class="tp" style="padding-left:22px">현황/</span><span class="c"></span></div><div class="tr"><span class="tp" style="padding-left:44px">이름.md</span><span class="c">사람별 진행 중·다음 할 일</span></div><div class="tr"><span class="tp" style="padding-left:22px">업무/</span><span class="c">업무 7개, 모두 같은 구성</span></div><div class="tr"><span class="tp" style="padding-left:44px">네이버/</span><span class="c">파워링크·브랜드검색·파워컨텐츠</span></div><div class="tr"><span class="tp" style="padding-left:66px">README.md</span><span class="c">현재 상태·하는 법·함정·자료 위치</span></div><div class="tr"><span class="tp" style="padding-left:66px">참고/</span><span class="c">원본 문서 사본</span></div><div class="tr"><span class="tp" style="padding-left:66px">기록/</span><span class="c">YYMMDD_이름_제목.md</span></div><div class="tr"><span class="tp" style="padding-left:44px">구글애즈/</span><span class="c"></span></div><div class="tr"><span class="tp" style="padding-left:44px">당근_신규채널/</span><span class="c">신규 채널 테스트·런칭 광고</span></div><div class="tr"><span class="tp" style="padding-left:44px">ZMD_주간성과/</span><span class="c"></span></div><div class="tr"><span class="tp" style="padding-left:44px">월간리포트/</span><span class="c"></span></div><div class="tr"><span class="tp" style="padding-left:44px">MMS_CRM/</span><span class="c"></span></div><div class="tr"><span class="tp" style="padding-left:44px">GA4_GTM/</span><span class="c"></span></div><div class="tr"><span class="tp" style="padding-left:22px">scripts/</span><span class="c">받기·올리기·검사</span></div><div class="tr"><span class="tp" style="padding-left:22px">.claude/</span><span class="c">팀 공용 스킬과 자동 받기 설정</span></div></div>
+
+  <p class="muted" style="margin:12px 0 0">업무 폴더는 모두 README(현재 상태·하는 법·판단 기준·함정·자료 위치·첫 할 일) + 참고(원본 사본) + 기록 구성</p>
+</section>
+
+<section id="work">
+  <h2><span class="num">03</span>업무 7개</h2>
+  <div class="cards"><div class="card"><h3>네이버</h3><div class="path">업무/네이버/</div><p>파워링크·브랜드검색·파워컨텐츠, 대행사 운영. 26년 1~11월 광고비 2,333만, 상담 CPA 4.1만</p>
+<div class="tags"><span class="badge ok">참고 3</span><span class="badge wait">확인 필요 13</span></div>
+<p class="muted" style="margin:8px 0">매일 시트·알림 / 매주 월 대조 / 매월 지면 점검</p><div class="first"><b>첫 할 일</b> 대행사 담당자 인수, 12/7 자동입찰 조정 요청 적용 여부 확인</div></div><div class="card"><h3>구글애즈</h3><div class="path">업무/구글애즈/</div><p>계정 1886437495, 활성 캠페인 15개. 12/16 일괄 조정 팔로업 진행 중</p>
+<div class="tags"><span class="badge ok">참고 2</span><span class="badge wait">확인 필요 8</span></div>
+<p class="muted" style="margin:8px 0">매일 감시 시트 / 매주 검색어 / 분기 애셋그룹</p><div class="first"><b>첫 할 일</b> 12/23~12/25 팔로업 최종 판정 확인</div></div><div class="card"><h3>당근·신규 채널·런칭 광고</h3><div class="path">업무/당근_신규채널/</div><p>당근 8/7 종료. 신규 채널 테스트 2월 시작(월 130만), 런칭은 워크라운지부터</p>
+<div class="tags"><span class="badge ok">참고 2</span><span class="badge wait">확인 필요 6</span></div>
+<p class="muted" style="margin:8px 0">테스트 중 매일 / 매주 월 집계 / 4주차 판정</p><div class="first"><b>첫 할 일</b> 1분기 신규 채널 후보 2개 정리, 1월 중 은진님 검토</div></div><div class="card"><h3>ZMD·주간 성과 마감</h3><div class="path">업무/ZMD_주간성과/</div><p>주차 마감과 주간회의 수치. 12/14주 마감 완료(v4.4)</p>
+<div class="tags"><span class="badge ok">참고 0</span><span class="badge wait">확인 필요 8</span></div>
+<p class="muted" style="margin:8px 0">매주 월 마감 / 수집은 자동</p><div class="first"><b>첫 할 일</b> 1/25 전 월요일 마감 1회 은진님과 함께 진행</div></div><div class="card"><h3>월간 리포트</h3><div class="path">업무/월간리포트/</div><p>광고 퍼포먼스 파트. 11월 광고 파트 완료, 12월 회차 미착수</p>
+<div class="tags"><span class="badge ok">참고 3</span><span class="badge wait">확인 필요 11</span></div>
+<p class="muted" style="margin:8px 0">매월 1주차 데이터 / 2~3주차 공유</p><div class="first"><b>첫 할 일</b> 11월 합본 여부, 12월 마감일 은진님과 확인</div></div><div class="card"><h3>MMS·CRM</h3><div class="path">업무/MMS_CRM/</div><p>대상 추출, 제외 명단 4종 대조, 문안, 성과 집계. 건당 120원</p>
+<div class="tags"><span class="badge ok">참고 3</span><span class="badge wait">확인 필요 10</span></div>
+<p class="muted" style="margin:8px 0">회차 단위 / 발송 후 D+3·D+14 집계</p><div class="first"><b>첫 할 일</b> 11/13 재접촉 발송 근거(수신동의·2년 초과 58건) 확인</div></div><div class="card"><h3>GA4·GTM</h3><div class="path">업무/GA4_GTM/</div><p>속성 285200186, GTM-NCXKML2. 12/16 팀 테스트 제출 제외 배포</p>
+<div class="tags"><span class="badge ok">참고 3</span><span class="badge wait">확인 필요 10</span></div>
+<p class="muted" style="margin:8px 0">매주 월 전환 격차 / 필요 시 utm 점검</p><div class="first"><b>첫 할 일</b> 권한 인수 후 PC·휴대폰에서 ?ze_internal=on 1회 접속</div></div></div>
+</section>
+
+<section id="start">
+  <h2><span class="num">04</span>일인님 시작 순서</h2>
+  <ol class="day">
+    <li><b>은철님께 클로드 온보딩 진행</b><span>Claude 앱 설치·로그인과 기본 사용법</span></li>
+    <li><b>저장소 내려받기</b><span>Claude 앱 Code 탭에서 내려받은 <code>mkt-team</code> 폴더 열기</span></li>
+    <li><b>"내 PC 세팅해줘"</b><span>이름·GitHub 이메일 입력. 올리기 전 검사와 자동 받기가 켜짐</span></li>
+    <li><b>"인수인계 시작해줘"</b><span>클로드가 문서 전체를 읽고 업무 요약, 주기표, 남은 계정 체크, 은진님에게 물을 질문을 정리</span></li>
+    <li><b>계정 체크리스트 진행</b><span><code>인수인계/계정권한_체크리스트.md</code>에서 받은 권한마다 체크 후 "올려줘"</span></li>
+  </ol>
+</section>
+
+
+</div>
+</body>
+</html>
