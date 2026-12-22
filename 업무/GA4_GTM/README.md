@@ -1,6 +1,6 @@
 # GA4·GTM (측정·전환 추적)
 
-- 담당: 황일인 (검토·협업: jinny / 공홈 코드 변경은 저장소 `ohrae-git/ZE_Homepage_Dev` PR로)
+- 담당: 황일인 (검토·협업: 은진님 / 공홈 코드 변경은 저장소 `ohrae-git/ZE_Homepage_Dev` PR로)
 - 업데이트: 2026-12-21
 - 주기: 매주 월(네이버↔원장 대조 읽기, 격차 판정) / 매월(리포트 전환 정의 점검) / 필요 시(캠페인 링크 utm, 새 페이지·CTA, 배포 후 검증)
 - 네이버 광고 운영 자체는 [업무/네이버/README.md](../네이버/README.md), 구글애즈 운영은 [업무/구글애즈/README.md](../구글애즈/README.md)
@@ -46,13 +46,13 @@
 - 12/7 11:49 PR #287: 페이지를 옮겨도 utm 유지(sessionStorage `ze_utm_carry`). 이어준 건은 `landing` 끝에 ` |carry:<들어온 경로>`
 - 12/7 네이버 전환 재검수 4항목 전부 정상 (체험 페이지 `/experience/studycafe-simple/`·`/experience/pingpong-simple/` 포함)
 - 12/16 11:04 PR #294: `?ze_internal=on`으로 연 브라우저는 네이버 전환(4·5) 미전송. GA4·원장·다른 픽셀은 그대로
-- 12/16 키워드 인사이트 시트에 `14_네이버_원장_대조` 탭 신설. 매주 월 11:20 자동 갱신 (jinny PC)
+- 12/16 키워드 인사이트 시트에 `14_네이버_원장_대조` 탭 신설. 매주 월 11:20 자동 갱신 (은진님 PC)
 
 ### 진행 중 검증·미결
 
 | 항목 | 기한 | 상태 |
 |---|---|---|
-| 테스트 제외 효과(12/21주) | 12/28(월) | Claude 예약 작업 `naver-internal-exclude-check-1228` (jinny PC → jinny 텔레그램). 12/17 1차: 배포 뒤 네이버 광고 제출 1건 정상, 표본 1건 |
+| 테스트 제외 효과(12/21주) | 12/28(월) | Claude 예약 작업 `naver-internal-exclude-check-1228` (은진님 PC → 은진님 텔레그램). 12/17 1차: 배포 뒤 네이버 광고 제출 1건 정상, 표본 1건 |
 | 네이버↔내부 격차 재측정 12/14주·12/21주 | 12/22·12/29 | 12/7주 네이버 25 vs 내부 13 (+12, 1.92배). 25건 중 테스트 11건. 자동 예약 없음, 수동 |
 | 체험 페이지 전환이 네이버 관리 화면에 실집계되는지 | 12/9 예정 | 확인 기록 없음. 확인 필요 |
 | 네이버 광고 전환 유형 선택 = 신청완료(lead)인지 | 미정 | 확인 필요 (코드만으로 리포트 기준 안 바뀜) |
@@ -65,14 +65,14 @@
 
 ### 매주 (월)
 
-1. 11:20 자동 갱신된 `14_네이버_원장_대조` 탭 읽기 (갱신은 jinny PC 작업 스케줄러 `NaverSA_LeadReconcile_Mon`)
+1. 11:20 자동 갱신된 `14_네이버_원장_대조` 탭 읽기 (갱신은 은진님 PC 작업 스케줄러 `NaverSA_LeadReconcile_Mon`)
    - 볼 칸: 네이버 폼제출 / 원장 네이버 광고 / 실제 네이버 상담 / 테스트 / 광고 표시 없음 / 중복
 2. 격차 판정 (아래 판단 기준). 급증 주는 테스트 제출부터 의심
 3. carry 효과 세기: 원장 `Tableau_전환` 탭 landing 열에서 ` |carry:` 포함 건수(주별, 매체별)
 4. GA4 `cta_submit` 주간 건수와 원장 상담인입 대략 비교 (급감이면 계측 회귀 의심 → 라이브에서 버튼 눌러 확인)
 5. 결과는 `업무/GA4_GTM/기록/`에 한 줄씩 누적
-- Claude로 하려면: 시트·GA4 API 읽기에 서비스계정 키 필요. 키는 jinny PC에만 있음 → 이관 전까지 시트 UI로 확인
-- jinny PC 명령(참고): `naver-searchad-mcp`에서 `python -W ignore lead_reconcile.py --dry` (시트 안 씀), 격차는 `conv_split.py 2026-09-08`
+- Claude로 하려면: 시트·GA4 API 읽기에 서비스계정 키 필요. 키는 은진님 PC에만 있음 → 이관 전까지 시트 UI로 확인
+- 은진님 PC 명령(참고): `naver-searchad-mcp`에서 `python -W ignore lead_reconcile.py --dry` (시트 안 씀), 격차는 `conv_split.py 2026-09-08`
 - GA4 방문수 export(ZMD용 매주 사람 몫)는 [ZMD_주간성과](../ZMD_주간성과/) 쪽 절차 참고
 
 ### 매월
@@ -102,7 +102,7 @@
   - PR 미리보기(`ohrae-git.github.io`)는 GA4가 안 켜짐 → DebugView 비어 있는 게 정상. 브라우저 콘솔 `[gtag:dev]` 줄로 확인
   - 운영은 GA4 실시간 보고서 + 원장으로 확인. 실제 폼 제출 테스트 전 그 브라우저에서 `?ze_internal=on` 먼저
 - 팀 테스트 브라우저 등록: PC·휴대폰 각 브라우저에서 `https://www.zero-eyes.com/?ze_internal=on` 1회 접속. 해제는 `=off`
-- GTM 수정: GTM 콘솔 UI 작업 (Claude in Chrome 가능). 게시 전 미리보기 검증, jinny 확인 후 게시
+- GTM 수정: GTM 콘솔 UI 작업 (Claude in Chrome 가능). 게시 전 미리보기 검증, 은진님 확인 후 게시
   - GTM에 GA4 구성 태그 추가 금지. 광고 태그는 운영 도메인(Page Hostname)에서만 발화하게 잠글 것
 
 ## 판단 기준
@@ -116,7 +116,7 @@
 | 테스트 0건 주 | "효과 입증" 아니라 "섞인 테스트 없음"으로 표현 | 팀 테스트 자체가 없었을 수 있음 |
 | 네이버 CTA 클릭 전환(유형 5) | 성과 판단에 쓰지 않음 | 8/31~9/6 클릭 전환 90건 vs 실제 상담 8건(약 11배) |
 | 네이버 상담의 utm_term 빈값 | 25% 안팎이면 정상(확장검색) | studycafe 상담 26% vs 확장검색 클릭 24% (11/30) |
-| 구글애즈 전환 액션 침묵 | 주평균 10건 이상 액션이 7일 0건 = 태그 고장 의심, 3~10건 = 확인 | google-ads-watch 규칙. 감시 알림은 jinny 수신 |
+| 구글애즈 전환 액션 침묵 | 주평균 10건 이상 액션이 7일 0건 = 태그 고장 의심, 3~10건 = 확인 | google-ads-watch 규칙. 감시 알림은 은진님 수신 |
 | 구글 전환 급감 | 최근 D-3 이내는 판단 보류 | 클릭 시점 소급 기록 |
 | 페이지 전환율 | 주간 방문 100회 미만이면 전환율 미기재 | weekly-pricing-monitoring 규칙 |
 
@@ -147,22 +147,22 @@
 | GA4 | analytics.google.com [ZE] Homepage `285200186` | 권한 인수 필요 |
 | GTM | tagmanager.google.com `GTM-NCXKML2` | 6/18 게시 계정 mkt 공용 계정 |
 | 인입상담 관리대장(원장) | 구글시트 `1ZKjYSbUyKR5UBD2NJbCe3SItgatPZ2qu4yUvaJZQm_o` | 탭 `상담내역`·폼 미러 3탭·`Tableau_전환`. 개인정보 포함, 열 골라 읽기 |
-| 네이버↔원장 대조 | 구글시트 `1o2SWwSBcVq-bb0rNeY8b-milWyZdAXwca-K3_oEC0vk` 탭 `14_네이버_원장_대조` | 매주 월 11:20 자동 (jinny PC) |
+| 네이버↔원장 대조 | 구글시트 `1o2SWwSBcVq-bb0rNeY8b-milWyZdAXwca-K3_oEC0vk` 탭 `14_네이버_원장_대조` | 매주 월 11:20 자동 (은진님 PC) |
 | 태블로 연결 데이터 | 구글시트 `1l47MsVoGdimKzidYMDNVIxS7h4ecz1yPeyXqYULh9Pw` 탭 `GA_TEST` | ZMD GA 적재 대상 |
 | GA 지표별 모니터링 | 구글시트 `1s1QAct3SeNDx1gFzDZLr208zlBDSbzc7xPYgHUTr3N4` 탭 `신규프라이싱` | 다른 탭 손대지 않음 |
 | GA/GTM 기획안 양식(2604) | 구글 슬라이드 `1x73pxw16IZgXLEIrzhdzo6Lc6wa_n5LfPyCa6hh8Czk` | 2611 체험 매장·2612 공유창고 기획안은 공유드라이브 「[26Q4] 홈페이지_GA/GTM 테스트」 |
 | 제로아이즈 UTM 규칙표 | 구글시트 | 위치 확인 필요 |
-| 대조·격차 스크립트 | `naver-searchad-mcp/lead_reconcile.py`, `conv_split.py` | jinny PC |
-| ZMD GA 적재 | `marketing-agency/zeroeyes-mkt-dashboard/scripts/ingest/ga_test.py` (README 동봉) | jinny PC, 매주 월 09:10 `ZMD-Ingest-GA` |
-| GA4 읽기 서비스계정 | `ga4-reader@zero-eyes-seo-audit` (키 `~/.config/ga4/ga4-reader.json`) | jinny PC. 키 파일 공유는 jinny와 결정 |
-| 예약 점검 작업 | `~/.claude/scheduled-tasks/` 아래 `naver-internal-exclude-check-1228`, `naver-conv-gap-recheck`, `weekly-pricing-monitoring`, `zeroeyes-index-check-w1·w2` | jinny PC, 결과는 jinny 텔레그램 |
-| 상담인입 진단 기존 자료 | `zeroeyes_webpage/docs/study-cafe-cro/TYPEFORM-DIAG.md`, `naver-searchad-mcp/상담인입검토_20261113.html` | jinny PC. 새로 파기 전 먼저 읽기 |
+| 대조·격차 스크립트 | `naver-searchad-mcp/lead_reconcile.py`, `conv_split.py` | 은진님 PC |
+| ZMD GA 적재 | `marketing-agency/zeroeyes-mkt-dashboard/scripts/ingest/ga_test.py` (README 동봉) | 은진님 PC, 매주 월 09:10 `ZMD-Ingest-GA` |
+| GA4 읽기 서비스계정 | `ga4-reader@zero-eyes-seo-audit` (키 `~/.config/ga4/ga4-reader.json`) | 은진님 PC. 키 파일 공유는 은진님과 결정 |
+| 예약 점검 작업 | `~/.claude/scheduled-tasks/` 아래 `naver-internal-exclude-check-1228`, `naver-conv-gap-recheck`, `weekly-pricing-monitoring`, `zeroeyes-index-check-w1·w2` | 은진님 PC, 결과는 은진님 텔레그램 |
+| 상담인입 진단 기존 자료 | `zeroeyes_webpage/docs/study-cafe-cro/TYPEFORM-DIAG.md`, `naver-searchad-mcp/상담인입검토_20261113.html` | 은진님 PC. 새로 파기 전 먼저 읽기 |
 | 참고 사본 | [운영팀 인입 UTM](참고/20260708_운영팀인입UTM.md), [네이버 전환 검수·격차 분석](참고/20261207_네이버전환검수_격차분석.md), [6/18 GTM 점검 결과](참고/20260618_공홈GTM_결과보고.md) | 이 폴더 |
 
 ## 넘겨받은 뒤 첫 할 일
 
-- 1/25 출국 전 권한 인수: GA4 [ZE] Homepage, GTM `GTM-NCXKML2`, Typeform 관리자, GitHub `ohrae-git/ZE_Homepage_Dev`, 원장·대조 시트. 서비스계정 키 이관 여부 jinny와 결정
+- 1/25 출국 전 권한 인수: GA4 [ZE] Homepage, GTM `GTM-NCXKML2`, Typeform 관리자, GitHub `ohrae-git/ZE_Homepage_Dev`, 원장·대조 시트. 서비스계정 키 이관 여부 은진님과 결정
 - 본인 PC·휴대폰 브라우저에서 `https://www.zero-eyes.com/?ze_internal=on` 1회 접속
-- 12/28 테스트 제외 결과(jinny 수신) 공유받고, 12/14주·12/21주 격차를 같은 방식으로 재측정해 `기록/`에 남기기
+- 12/28 테스트 제외 결과(은진님 수신) 공유받고, 12/14주·12/21주 격차를 같은 방식으로 재측정해 `기록/`에 남기기
 - 확인 필요 3건 처리: 네이버 전환 유형 선택(신청완료), 체험 페이지 전환 실집계, GTM `cta_click` 태그와 코드 이벤트 중복 여부
-- 6/18 백로그(레거시 규칙 16개·빈 GA4 속성) 정리 여부 jinny와 결정
+- 6/18 백로그(레거시 규칙 16개·빈 GA4 속성) 정리 여부 은진님과 결정

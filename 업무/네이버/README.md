@@ -1,6 +1,6 @@
 # 네이버 (파워링크·브랜드검색·파워컨텐츠)
 
-- 담당: 황일인 (검토·협업: jinny: 소구점·소재 방향, 자동 감시 알림 수신)
+- 담당: 황일인 (검토·협업: 은진님: 소구점·소재 방향, 자동 감시 알림 수신)
 - 업데이트: 2026-12-21
 - 주기: 매일 시트·알림 확인 / 매주 월 대조·메인 키워드 점검 / 매월 검색량·지면 점검 / 필요 시 대행사 요청
 
@@ -21,12 +21,12 @@
 | 캠페인 | 파워링크: studycafe_main·studycafe·readroom·pingpong·poolhall·barrierfree·etcshop·qrpass·zeroeyes(브랜드 키워드)·boardgame·sharedoffice·golf·pilates 등. main 그룹 리포트 기준 캠페인 12·main 그룹 18 (12/21) |
 | 메인 키워드 12개 (10/22 확정) | 스카: 스터디카페키오스크·스터디카페키오스크업체·스터디카페키오스크렌탈·관리형스터디카페·무인스터디카페창업 / 독서실키오스크 / 무인탁구장·무인탁구장창업·무인탁구장창업비용 / 제로아이즈·제로아이즈키오스크 / 무인당구장창업 |
 | 대행사 자동입찰 | 12/3부터 studycafe_main, pingpong main_pc·main_mobile. 11/30주 CPC 2,234원(평소 1,440원의 1.55배), 12/6 하루 21.6만 |
-| 자동입찰 조정 요청 (12/7 jinny) | 상한 CPC = 자동입찰 전 실제 CPC × 1.3, 관리형스터디카페·무인스터디카페창업·독서실키오스크 1만원 이하 / 목표순위 1위 → 2~3위 / 변경이력 공유 / 새벽 04~07시 off. 대행사: 상한·순위 조정 예정, 새벽 off 수용, 급등 알림 불가, 일정 미회신. 적용 여부 확인 필요 |
+| 자동입찰 조정 요청 (12/7 은진님) | 상한 CPC = 자동입찰 전 실제 CPC × 1.3, 관리형스터디카페·무인스터디카페창업·독서실키오스크 1만원 이하 / 목표순위 1위 → 2~3위 / 변경이력 공유 / 새벽 04~07시 off. 대행사: 상한·순위 조정 예정, 새벽 off 수용, 급등 알림 불가, 일정 미회신. 적용 여부 확인 필요 |
 | 입찰 부족 알림 (12/21 10:00) | ELIGIBLE 키워드 426건(고유 229), 알림 대상 32건 (노출0 8 / 간헐 12 / 스카 메인 12) |
 | 변경 감시 (12/21 09:35) | 변경 감지 4건, 관찰 중 8건, 확인 필요 0건 |
 | 데이터 결손 | 전환 원본 12/10·12/18·12/19·12/20 없음 → 12/21 11:20 대조 작업 실패(결과코드 1), 박스권 판정 보류. 일별 원본 12/17까지 |
 | 네이버 전환 vs 관리대장 | 9/10~12/13 네이버 폼제출 201건 중 실제 상담 173건. 12/7주 네이버 25 vs 관리대장 13, 차이 대부분이 팀 테스트 제출(11건) |
-| 테스트 제출 제외 | 12/16 공홈 #294 배포(`?ze_internal=on` 브라우저는 네이버 전환 미전송). 12/28(월) 12/21주 효과 확인 예정 (jinny PC Claude 예약 작업) |
+| 테스트 제출 제외 | 12/16 공홈 #294 배포(`?ze_internal=on` 브라우저는 네이버 전환 미전송). 12/28(월) 12/21주 효과 확인 예정 (은진님 PC Claude 예약 작업) |
 | 통합검색 밖 지면 | 12/1~12/7 파워링크 비용 792,974원 중 27.3%가 통합검색 밖. 네이버 카페 PC 주 23,520원·63일 신청완료 0건. 운영 선택지 승인 대기, 12/21까지 미실행 |
 | 12/16 소재안 | 브랜드 PC 그룹·studycafe_main에 "60일 써보고 결정" 훅 소재 교체안. 승인 대기. `swap_ads_20261216.py` 미실행 |
 | 라이브 문구 8종 | 가격표와 다름(「56% 할인」「운송/설치비 무료」 등, 12/16 발견). 대행사 요청 / 직접 수정 미정 |
@@ -37,7 +37,7 @@
 
 ## 하는 법
 
-### 자동으로 도는 것 (전부 jinny PC, 알림은 jinny 텔레그램)
+### 자동으로 도는 것 (전부 은진님 PC, 알림은 은진님 텔레그램)
 
 | 작업 | 시각 | 내용 | 일인님이 볼 곳 |
 |---|---|---|---|
@@ -48,7 +48,7 @@
 | RealJavis-NaverSerp | 10:00부터 매시 | 키워드 8개 × mo/pc = 16조합 SERP 수집 | 네이버 mo/pc 노출 모니터링 시트 |
 
 - 노트북 절전·주말엔 안 돎. 주말 결손 반복 (12/12~13, 12/19~20)
-- 알림은 일인님에게 직접 안 감 → 시트로 확인하거나 jinny 공유 받기
+- 알림은 일인님에게 직접 안 감 → 시트로 확인하거나 은진님 공유 받기
 
 ### 매일
 
@@ -60,7 +60,7 @@
 ### 매주 (월)
 
 1. 11:20 이후 `14_네이버_원장_대조` 확인. 실패 시 `_lead_reconcile.log`에 결손 날짜 표시
-   - 결손 메우기: `python kwi_collect.py 시작일 끝일` → `python lead_reconcile.py` (jinny PC, anaconda 파이썬)
+   - 결손 메우기: `python kwi_collect.py 시작일 끝일` → `python lead_reconcile.py` (은진님 PC, anaconda 파이썬)
 2. `13_main그룹_입찰가8주`로 메인 키워드 입찰가·CPC 추이 점검
 3. ZMD 주간 마감의 네이버 숫자와 맞춰 보기 → `업무/ZMD_주간성과/README.md`
 4. 대행사 주간보고 수치 검증: 관리대장 상담인입 기준으로 재확인
@@ -86,7 +86,7 @@
 | 입찰가·userLock·예산 변경, 소재 생성·OFF (`--confirm` 전 미리보기 기본) | 소재 링크 URL 수정, 브랜드검색 소재 수정 |
 | 확장소재 URL은 사본 생성 후 교체만 가능 (`fix_ext_urls.py`) | 실제 검색어(다차원 보고서) 다운로드, 파워컨텐츠 전환추적 켜기 |
 
-- 쓰기 작업은 대행사 운영과 충돌 가능 → 실행 전 jinny·대행사 합의, `_write_history.jsonl` 기록 확인
+- 쓰기 작업은 대행사 운영과 충돌 가능 → 실행 전 은진님·대행사 합의, `_write_history.jsonl` 기록 확인
 
 ## 판단 기준
 
@@ -137,23 +137,23 @@
 
 | 자료 | 위치 | 비고 |
 |---|---|---|
-| API 코드·스크립트 | `C:\Users\ohrae\Desktop\projects\naver-searchad-mcp\` (GitHub `jinny-isreal/naver-searchad-mcp`) | jinny PC. 키는 `.env`·`sa_key.json`(저장소 제외). 일인님 접근 권한 확인 필요 |
-| 네이버 쓰기 이력 | `naver-searchad-mcp/_write_history.jsonl` | jinny PC |
+| API 코드·스크립트 | `C:\Users\ohrae\Desktop\projects\naver-searchad-mcp\` (GitHub `jinny-isreal/naver-searchad-mcp`) | 은진님 PC. 키는 `.env`·`sa_key.json`(저장소 제외). 일인님 접근 권한 확인 필요 |
+| 네이버 쓰기 이력 | `naver-searchad-mcp/_write_history.jsonl` | 은진님 PC |
 | 네이버_SA 리포트 | 구글시트 `1ghCh_nBsxmatCcYeAcufRQAeKzOiMlfazaxniRW6Txw` | 1_일일모니터링·2_이상알림·3_액션팔로업·4_광고유형별·7_변경이력·8_변경결과 |
 | 키워드 인사이트 (원본) | 구글시트 `1o2SWwSBcVq-bb0rNeY8b-milWyZdAXwca-K3_oEC0vk` | 00_대시보드·3_박스권모니터·11_RAW_일별·12~14 탭 |
 | 키워드 인사이트 (마케팅 공유 사본) | 구글시트 `1M5dSg9tEy3W3wFernwCkHwT61AB20aav2gfDHozgh0s` | 원본 IMPORTRANGE, 보기 전용 |
-| 네이버 mo/pc 노출 모니터링 | 구글시트 `1KpJGh6oefZjWXQh0rb0Vh_dCRvedChfF0Xw0lTxCMFw` | raw·daily·노출현황·change. 수집 코드 `real-javis/scripts/naver_serp/` (jinny PC) |
+| 네이버 mo/pc 노출 모니터링 | 구글시트 `1KpJGh6oefZjWXQh0rb0Vh_dCRvedChfF0Xw0lTxCMFw` | raw·daily·노출현황·change. 수집 코드 `real-javis/scripts/naver_serp/` (은진님 PC) |
 | 인입상담 관리대장 | 구글시트 `1ZKjYSbUyKR5UBD2NJbCe3SItgatPZ2qu4yUvaJZQm_o` | Tableau_전환·네이버·네이버_키워드검색량 탭. 고객 개인정보 포함, 열람 주의 |
 | 지면 분석 | `참고/20261208_네이버_콘텐츠지면_현황.md` | 7장이 최종 |
-| 소재 전달 SOP | `참고/SOP_대행사_반응형소재전달.md` | 생성 스크립트 `real-javis/real_javis/02_Assets/gen_naver_responsive_sheet.py` (jinny PC) |
+| 소재 전달 SOP | `참고/SOP_대행사_반응형소재전달.md` | 생성 스크립트 `real-javis/real_javis/02_Assets/gen_naver_responsive_sheet.py` (은진님 PC) |
 | 링크 수정 목록 | `참고/261130_네이버_광고링크_수정목록.md` | 확장소재는 교체 완료, 브랜드검색 5슬롯 확인 필요 |
-| 12/16 소재·액션안 | `naver-searchad-mcp/studycafe_main_소재안_20261216.html` | jinny PC, 승인 대기 |
-| 전환 격차 기록 | `real-javis/real_javis/02_Assets/20261207_네이버전환검수완료.md` | jinny PC |
-| 8/6 소재 클렌징 판정 | `real-javis/real_javis/02_Assets/20260806_네이버SA_스독소재클렌징_TD.md` | jinny PC |
-| 대행사 자료요청 | `marketing-agency/261207_네이버SA_대행사자료요청/` | jinny PC, 엑셀 산출물 |
-| 상담인입 하락 진단 | `marketing-agency/261119_네이버_경쟁사비교_방법론/naver_cause_split.html`, `261117_naver_serp_vs_leads/` | jinny PC |
+| 12/16 소재·액션안 | `naver-searchad-mcp/studycafe_main_소재안_20261216.html` | 은진님 PC, 승인 대기 |
+| 전환 격차 기록 | `real-javis/real_javis/02_Assets/20261207_네이버전환검수완료.md` | 은진님 PC |
+| 8/6 소재 클렌징 판정 | `real-javis/real_javis/02_Assets/20260806_네이버SA_스독소재클렌징_TD.md` | 은진님 PC |
+| 대행사 자료요청 | `marketing-agency/261207_네이버SA_대행사자료요청/` | 은진님 PC, 엑셀 산출물 |
+| 상담인입 하락 진단 | `marketing-agency/261119_네이버_경쟁사비교_방법론/naver_cause_split.html`, `261117_naver_serp_vs_leads/` | 은진님 PC |
 | 매체코드 매핑 | `261119_네이버_경쟁사비교_방법론/naver_media_map_full.json`, `naver-searchad-mcp/media_master.py` | 8753 통합검색M·27758 통합검색PC·96499 카페PC |
-| 27년 계획 | `marketing-agency/261216_27년_마케팅방향성/27년_마케팅팀_방향성_계획_v1.md` | jinny PC |
+| 27년 계획 | `marketing-agency/261216_27년_마케팅방향성/27년_마케팅팀_방향성_계획_v1.md` | 은진님 PC |
 | 관련 업무 문서 | `업무/GA4_GTM/README.md`, `업무/ZMD_주간성과/README.md`, `업무/월간리포트/README.md` | 전환추적·utm은 GA4_GTM |
 | 대행사 담당자·소통 채널 | 확인 필요 | |
 
@@ -161,6 +161,6 @@
 
 - 접근 권한 받기: 네이버 광고관리 계정(해외 원격 로그인 가능 여부 포함), 시트 5종, `naver-searchad-mcp` 저장소·API 키 발급 여부 (전부 확인 필요)
 - 대행사 담당자·채널 인수, 12/7 자동입찰 조정 요청(상한 CPC·2~3위·새벽 off) 적용 여부 확인
-- 결손일(12/10, 12/18~12/20) 수집 후 `14_네이버_원장_대조` 재실행, 12/28 테스트 제외 효과 확인 결과 jinny와 공유
-- jinny와 승인 대기 3건 결정: 통합검색 밖 지면 조치(카페 PC 제외·콘텐츠 입찰 스위치) / 12/16 소재안 / 가격표와 다른 라이브 문구 8종
+- 결손일(12/10, 12/18~12/20) 수집 후 `14_네이버_원장_대조` 재실행, 12/28 테스트 제외 효과 확인 결과 은진님과 공유
+- 은진님과 승인 대기 3건 결정: 통합검색 밖 지면 조치(카페 PC 제외·콘텐츠 입찰 스위치) / 12/16 소재안 / 가격표와 다른 라이브 문구 8종
 - 브랜드검색 qrpass 링크 5슬롯 수정 여부, 파워컨텐츠 집행·비용 현황 UI에서 확인
