@@ -1,7 +1,7 @@
 # ZMD·주간 성과 마감
 
 - 담당: 황일인 (검토·배포 승인: 은진님)
-- 업데이트: 2026-12-21
+- 업데이트: 2026-12-22
 - 주기: 매일(자동 수집·진행중 주차 갱신) / 매주 월(주차 마감·주간회의 수치) / 매월(월마감 집계)
 
 ## 한눈에
@@ -14,7 +14,7 @@
 
 ## 현재 상태
 
-- 12/21: 12/14주(idx49) 마감 완료. 대시보드 v4.4 커밋·push(Vercel 자동 배포). 상세는 `docs/weekly/ZMD_상세데이터_1214주.md`
+- 12/21: 12/14주(idx49) 마감 완료. 대시보드 v4.4 커밋·push(Vercel 자동 배포). 상세는 `참고/ZMD_상세데이터_1214주.md` (11/23주~12/14주 4주치 팀 저장소에 올림)
   - 상담인입 49(전주 53) · 구글 29 · 네이버 11 · 자연 6 · 당근 0 · 기타 3(ChatGPT 유입) · 0.7↑ 8 · 상담희망 28
   - 상담CPA(광고) 47,597 → 52,410원
 - 12/21 마감 때 0.7↑ 재동기화 3건: 11/2주 8→9 · 11/30주 4→2(감소) · 12/7주 2→4. 감소 처리 결과 확인 필요
@@ -122,7 +122,7 @@
 | 주간 절차·정의 | `ZMD_SOP.md`, `CLAUDE.md`(§1 정의·§2 Rule) | 최종 갱신 7/28, 이후 변경은 §12 |
 | 주간 파이프라인 | `scripts/weekly/` (README, `NOTES_CONTRACT.md`) | 파이썬 `anaconda3/python.exe` |
 | 수집 자동화 | `scripts/ingest/README.md`, 설계 `docs/superpowers/specs/2026-11-12-zmd-weekly-ingest-automation-design.md` | 사람 몫·복구 명령 |
-| 주간 상세데이터 | `docs/weekly/ZMD_상세데이터_<MMDD>주.md` | 최신 1214주 |
+| 주간 상세데이터 | 팀 저장소 `참고/ZMD_상세데이터_<MMDD>주.md` (원본: ZMD 저장소 `docs/weekly/`) | 최신 1214주. 마감 후 팀 저장소에도 복사 |
 | 월마감 | `scripts/monthly/`, `docs/monthly_close_2026-07.md`, `mkt_monthly_report/ZMD_연동가이드.md` | |
 | 점검 결과·로그 | `scripts/weekly/weekly_auto_last.txt`, `scripts/logs/` | 은진님 PC |
 | 스케줄러 | `zmd-weekly.ps1`·`zmd-daily.ps1`·`ingest/run_*.ps1` | 은진님 PC 작업 스케줄러 |
