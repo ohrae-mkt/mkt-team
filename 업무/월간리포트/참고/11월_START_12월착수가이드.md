@@ -38,7 +38,7 @@ created: 2026-12-03
       (9월 실측 = 구글 36,440 / 네이버 33,114)
 - [x] ⚠️ **Bash heredoc 안에서 `\n`이 실제 줄바꿈으로 치환**돼 파이썬 문자열이 깨졌다
       → `chr(10)`으로 우회
-- [x] `:`(em dash) 금지 규칙: 초안에 5곳 들어가 있어 전부 `>`·`·`로 교체
+- [x] 긴 줄표(em dash) 금지 규칙: 초안에 5곳 들어가 있어 전부 `>`·`·`로 교체
 - [x] 월 라벨이 11개로 늘어 x축이 붙는다 → 격월 + 마지막만 표기
 
 ## 2. 아젠다 5건 (은진님 확정)
@@ -265,12 +265,12 @@ p4(업종별) 본문에 괄호 한 줄을 넣었다.
 20. **heredoc 한글 1만 자 넘으면 잘린다.** 7천 자 이하로 나눠 보낸다
 21. **푸시 전 gh 활성 계정 확인.** `ohrae-mkt`면 `Repository not found`가 뜬다(레포 문제로 보이지만 계정 문제).
     ```
-    gh auth switch --user jinny-isreal
+    gh auth switch --user <은진님 저장소 계정>
     git push
     gh auth switch --user ohrae-mkt
     ```
     **끝나면 반드시 원복**
-22. **`:`(em dash) 금지.** 생성 후 검색해 0건 확인. 11월 초안에 5곳 있었다
+22. **긴 줄표(em dash) 금지.** 생성 후 검색해 0건 확인. 11월 초안에 5곳 있었다
 23. **구글애즈는 NotFair 말고 API 직접**: `marketing-agency/google-ads-watch/gads_api.py`
 24. **렌더 검증은 `render_preview.ps1`만.** `-Out`은 레포 밖, COM `Quit()` 금지
 

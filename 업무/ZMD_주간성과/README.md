@@ -117,7 +117,7 @@
 
 | 자료 | 위치 | 비고 |
 |---|---|---|
-| ZMD 저장소 | `jinny-isreal/zeroeyes-mkt-dashboard` (로컬 `marketing-agency/zeroeyes-mkt-dashboard/`) | main push = Vercel 자동 배포 |
+| ZMD 저장소 | 은진님 저장소 `zeroeyes-mkt-dashboard` (로컬 `marketing-agency/zeroeyes-mkt-dashboard/`) | main push = Vercel 자동 배포 |
 | ZMD 라이브 | `https://zeroeyes-mkt-dashboard.vercel.app/consultation` 외 | ohrae.biz 도메인 로그인 허용 |
 | 주간 절차·정의 | `ZMD_SOP.md`, `CLAUDE.md`(§1 정의·§2 Rule) | 최종 갱신 7/28, 이후 변경은 §12 |
 | 주간 파이프라인 | `scripts/weekly/` (README, `NOTES_CONTRACT.md`) | 파이썬 `anaconda3/python.exe` |

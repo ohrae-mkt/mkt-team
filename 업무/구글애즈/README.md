@@ -166,7 +166,7 @@
 
 | 자료 | 위치 | 비고 |
 |---|---|---|
-| 감시 코드 | `marketing-agency/google-ads-watch/` (Ads Script 원본 `ads_script/export_raw.js`) | 은진님 PC. private repo `jinny-isreal/google-ads-watch` |
+| 감시 코드 | `marketing-agency/google-ads-watch/` (Ads Script 원본 `ads_script/export_raw.js`) | 은진님 PC. 은진님 저장소 `google-ads-watch`(비공개) |
 | 감시 리포트 시트 | 「구글애즈_감시 리포트」 `1CBa1xDK32XUtWoww3EVOVKxlbcur4u6rM7cJ3XFlKdg` | 탭 1~6, `RAW_*`, `SA검토_기존캠페인`·`SA신규_스카탁구` |
 | A/B 테스트 시트 | 「스카 디멘드젠 캠페인 테스트」 `1ur36_T0ZLpIt9hAlFUWY7pkrh14fxHHV9YsUPi5nYbc` | `3_일별성과`·`4_결과판정`·`6_메타버스_소재테스트` |
 | 골프 테스트 시트 | 「구글 골프 캠페인 테스트」 `19h3dJIZKoqvnIcrUWTGqk9lC1lbrFh8rTTV_CBEqggo` | 탭 `골프_테스트`, Q열~ 자동 |

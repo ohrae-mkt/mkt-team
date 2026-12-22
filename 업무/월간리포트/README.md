@@ -137,7 +137,7 @@
 - PowerPoint COM `Quit()` 직접 호출 → 열린 파일 전부 닫힘. `render_preview.ps1`만 사용
 - 한글 .ps1 BOM 없이 저장 → 파싱 에러. UTF-8 BOM
 - Bash heredoc 안 `\n` 줄바꿈 치환 → 파이썬 문자열 깨짐. `chr(10)` 사용, 한글 7천 자 이하로 분할
-- 푸시 `Repository not found` → 계정 문제. 레포 소유 계정 `jinny-isreal`로 전환 후 원복
+- 푸시 `Repository not found` → 계정 문제. 은진님 저장소 계정으로 전환 후 원복
 - 스크립트 하드코딩 경로 → 6~9월판은 `OUT=` 절대경로, 10월판부터 `OUT`은 상대경로지만 `close_*.py`의 `XLSX`·`CSVP`는 `Downloads` 절대경로
 
 ## 자료 위치
@@ -145,7 +145,7 @@
 | 자료 | 위치 | 비고 |
 |---|---|---|
 | 작업 폴더(정본) | `C:\Users\ohrae\Desktop\projects\mkt_monthly_report\` | 은진님 PC |
-| 저장소 | GitHub `jinny-isreal/mkt-monthly-report` (private) | 일인님 접근 권한 확인 필요 |
+| 저장소 | 은진님 저장소 `mkt-monthly-report` (비공개) | 일인님 접근 권한 확인 필요 |
 | SOP·지도 | 같은 폴더 `SOP.md`·`README.md` | 사본: [참고/SOP.md](참고/SOP.md) |
 | 12월 착수 가이드 | `2026_11월/START.md` §9 | 사본: [참고/11월_START_12월착수가이드.md](참고/11월_START_12월착수가이드.md) |
 | ZMD 연동 | `ZMD_연동가이드.md` | 사본: [참고/ZMD_연동가이드.md](참고/ZMD_연동가이드.md) |

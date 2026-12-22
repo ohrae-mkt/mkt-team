@@ -137,7 +137,7 @@
 
 | 자료 | 위치 | 비고 |
 |---|---|---|
-| API 코드·스크립트 | `C:\Users\ohrae\Desktop\projects\naver-searchad-mcp\` (GitHub `jinny-isreal/naver-searchad-mcp`) | 은진님 PC. 키는 `.env`·`sa_key.json`(저장소 제외). 일인님 접근 권한 확인 필요 |
+| API 코드·스크립트 | `C:\Users\ohrae\Desktop\projects\naver-searchad-mcp\` (은진님 저장소 `naver-searchad-mcp`) | 은진님 PC. 키는 `.env`·`sa_key.json`(저장소 제외). 일인님 접근 권한 확인 필요 |
 | 네이버 쓰기 이력 | `naver-searchad-mcp/_write_history.jsonl` | 은진님 PC |
 | 네이버_SA 리포트 | 구글시트 `1ghCh_nBsxmatCcYeAcufRQAeKzOiMlfazaxniRW6Txw` | 1_일일모니터링·2_이상알림·3_액션팔로업·4_광고유형별·7_변경이력·8_변경결과 |
 | 키워드 인사이트 (원본) | 구글시트 `1o2SWwSBcVq-bb0rNeY8b-milWyZdAXwca-K3_oEC0vk` | 00_대시보드·3_박스권모니터·11_RAW_일별·12~14 탭 |

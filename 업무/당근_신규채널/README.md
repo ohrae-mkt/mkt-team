@@ -147,7 +147,7 @@
 | 워크라운지 조사·소재 | `marketing-agency/261209_워크라운지_신규업종/` (`05_최종USP_포지셔닝.md`·`15_소재_후킹_확정.html`) | 은진님 PC, 저장소 `ohrae-mkt/worklounge-research`(private). C등급 근거 대외 노출 금지 |
 | 골프 인입 품질 검증 (12/15) | `marketing-agency/zeroeyes-mkt-dashboard/docs/weekly/골프_인입퀄리티_검증_1215.md` | 은진님 PC |
 | 구글 골프 캠페인 테스트 | 시트 ID `19h3dJIZKoqvnIcrUWTGqk9lC1lbrFh8rTTV_CBEqggo` | 매일 09:45 자동 갱신 (은진님 PC) |
-| 구글 감시·사후 점검 | `marketing-agency/google-ads-watch/` (private `jinny-isreal/google-ads-watch`) | 은진님 PC, 알림은 은진님 텔레그램 |
+| 구글 감시·사후 점검 | `marketing-agency/google-ads-watch/` (은진님 저장소 `google-ads-watch`) | 은진님 PC, 알림은 은진님 텔레그램 |
 | QR PASS 타겟·금지 표현 | Claude 메모리 `project_qrpass_industry_targeting.md` | 은진님 PC |
 | 당근 종료 기록 | `mkt_monthly_report/2026_8월/기획_20260903.md`, `2026_9월/기획_20261008.md` | 은진님 PC |
 | 고객용 문구 점검 스킬 | `real-javis/.claude/skills/ux-writing/SKILL.md` | 은진님 PC |
